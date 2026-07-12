@@ -1,0 +1,332 @@
+:root {
+  --cm-gold: #c79a3b;
+  --cm-deep-gold: #8d6420;
+  --cm-ink: #2c251d;
+  --cm-paper: #f1eadb;
+  --cm-paper-dark: #d7c8ae;
+  --cm-red: #8f2d2d;
+}
+
+.cm-manifesto-panel {
+  overflow: auto;
+  padding: 0.75rem;
+}
+
+.cm-manifesto {
+  min-height: 100%;
+  color: var(--cm-ink);
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--cm-gold) 60%, transparent);
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)),
+    repeating-linear-gradient(0deg, rgba(69, 50, 27, 0.025) 0 1px, transparent 1px 4px),
+    var(--cm-paper);
+  box-shadow: inset 0 0 30px rgba(74, 51, 25, 0.08);
+  font-family: var(--dnd5e-font-roboto-slab, Georgia, serif);
+}
+
+.cm-title-block {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 2px solid var(--cm-gold);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.cm-title-block h1 {
+  font-family: var(--dnd5e-font-modesto, Georgia, serif);
+  font-size: 2rem;
+  line-height: 1;
+  margin: 0;
+  color: var(--cm-deep-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cm-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  opacity: 0.7;
+}
+
+.cm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.cm-questions,
+.cm-tracks {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cm-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cm-field > span,
+.cm-tracks h2 {
+  color: var(--cm-deep-gold);
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+
+.cm-field small,
+.cm-tracks-heading p {
+  color: color-mix(in srgb, var(--cm-ink) 70%, transparent);
+  font-size: 0.76rem;
+  margin: 0;
+}
+
+.cm-manifesto input[type="text"],
+.cm-manifesto input[type="number"],
+.cm-manifesto textarea {
+  width: 100%;
+  color: var(--cm-ink);
+  border: 1px solid rgba(83, 61, 36, 0.35);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 2px rgba(65, 43, 19, 0.08);
+}
+
+.cm-manifesto input[type="text"] {
+  min-height: 2.1rem;
+  padding: 0.35rem 0.5rem;
+}
+
+.cm-manifesto textarea {
+  min-height: 4.8rem;
+  padding: 0.5rem;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.cm-manifesto input:focus,
+.cm-manifesto textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--cm-gold) 55%, transparent);
+  border-color: var(--cm-gold);
+}
+
+.cm-tracks {
+  border-left: 1px solid rgba(89, 62, 27, 0.22);
+  padding-left: 1rem;
+}
+
+.cm-tracks-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cm-tracks h2 {
+  margin: 0 0 0.15rem;
+  font-size: 1rem;
+}
+
+.cm-add-track,
+.cm-remove-track,
+.cm-drawer-close {
+  border: 1px solid rgba(84, 57, 21, 0.28);
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--cm-deep-gold);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cm-add-track {
+  white-space: nowrap;
+  padding: 0.35rem 0.5rem;
+}
+
+.cm-bars {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cm-bar-card {
+  --cm-fill: 0%;
+  border: 1px solid rgba(91, 64, 28, 0.27);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 0.65rem;
+}
+
+.cm-bar-card::before {
+  content: "";
+  display: block;
+  height: 5px;
+  margin: -0.65rem -0.65rem 0.6rem;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(90deg, var(--cm-gold) var(--cm-fill), rgba(87, 65, 37, 0.14) var(--cm-fill));
+}
+
+.cm-bar-header,
+.cm-bar-value-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cm-bar-header {
+  margin-bottom: 0.55rem;
+}
+
+.cm-manifesto .cm-bar-label {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(83, 61, 36, 0.28);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 800;
+  color: var(--cm-deep-gold);
+}
+
+.cm-remove-track {
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+}
+
+.cm-range {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--cm-gold);
+  cursor: grab;
+}
+
+.cm-range:active {
+  cursor: grabbing;
+}
+
+.cm-current-value {
+  min-width: 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--cm-deep-gold);
+  text-align: right;
+}
+
+.cm-slash {
+  opacity: 0.45;
+}
+
+.cm-manifesto .cm-bar-max {
+  width: 3.2rem;
+  height: 2rem;
+  text-align: center;
+}
+
+.cm-pips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.cm-pip {
+  position: relative;
+  min-height: 2rem;
+  padding: 0;
+  border: 1px solid rgba(74, 53, 28, 0.25);
+  border-radius: 3px;
+  color: rgba(44, 37, 29, 0.65);
+  background: rgba(255, 255, 255, 0.24);
+  cursor: pointer;
+}
+
+.cm-pip.filled {
+  color: #fff8e8;
+  border-color: var(--cm-deep-gold);
+  background: linear-gradient(180deg, #d6ad55, #9f7229);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.cm-pip:hover:not(:disabled),
+.cm-add-track:hover:not(:disabled),
+.cm-remove-track:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 2px rgba(199, 154, 59, 0.18);
+}
+
+.cm-readonly {
+  padding: 0.5rem 0.65rem;
+  border-left: 4px solid var(--cm-red);
+  background: rgba(143, 45, 45, 0.08);
+}
+
+.cm-save-state {
+  min-width: 5.5rem;
+  text-align: right;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cm-save-state.saving { color: var(--cm-deep-gold); }
+.cm-save-state.saved { color: #3f6b35; }
+.cm-save-state.error { color: var(--cm-red); }
+
+.cm-sheet-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: stretch;
+}
+
+.cm-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 14, 10, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.cm-drawer-card {
+  position: relative;
+  z-index: 1;
+  overflow: auto;
+  margin: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.cm-drawer-close {
+  position: absolute;
+  top: 2.65rem;
+  right: 2.65rem;
+  z-index: 3;
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (max-width: 720px) {
+  .cm-layout {
+    grid-template-columns: 1fr;
+  }
+  .cm-tracks {
+    border-left: 0;
+    border-top: 1px solid rgba(89, 62, 27, 0.22);
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+  .cm-drawer-card {
+    margin: 0.5rem;
+  }
+  .cm-drawer-close {
+    top: 1.1rem;
+    right: 1.1rem;
+  }
+}
