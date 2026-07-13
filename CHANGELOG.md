@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.1.0
+## 0.2.0
 
-- Initial release.
-- Added Character Manifesto prompts.
-- Added draggable and clickable story tracks.
-- Added custom track creation, renaming, resizing, and removal.
-- Added official sheet tab integration and third-party sheet header fallback.
-- Added Actor flag storage and a small module API.
+- Replaced the embedded character-sheet panel with a standalone, resizable Character Profile application.
+- Added the full character-development workbook layout.
+- Added identity, personality, archetype, relationship, values, moral boundary, fear, history, behavior, motivation, and visual-language sections.
+- Added fixed character meters and optional custom meters.
+- Added migration from the earlier Character Manifesto answers and tracks.
+- Added a character-sheet header launcher and third-party-sheet fallback launcher.
+- Updated the release workflow to `actions/checkout@v5`.
