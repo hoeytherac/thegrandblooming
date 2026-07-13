@@ -1,0 +1,78 @@
+name: Build Foundry Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version number without the v"
+        required: true
+        default: "0.1.2"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Foundry module
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p dist/package
+
+          cp module.json dist/package/
+          cp -r scripts dist/package/
+          cp -r styles dist/package/
+          cp -r lang dist/package/
+          cp README.md dist/package/ || true
+          cp CHANGELOG.md dist/package/ || true
+
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          version = os.environ["VERSION"]
+          repository = "hoeytherac/thegrandblooming"
+
+          package_manifest = Path("dist/package/module.json")
+          data = json.loads(package_manifest.read_text(encoding="utf-8"))
+
+          data["version"] = version
+          data["url"] = f"https://github.com/{repository}"
+          data["manifest"] = (
+              f"https://github.com/{repository}/releases/latest/download/module.json"
+          )
+          data["download"] = (
+              f"https://github.com/{repository}/releases/download/"
+              f"v{version}/character-manifesto-v{version}.zip"
+          )
+
+          manifest_text = json.dumps(data, indent=2) + "\n"
+
+          package_manifest.write_text(manifest_text, encoding="utf-8")
+          Path("dist/module.json").write_text(
+              manifest_text,
+              encoding="utf-8"
+          )
+          PY
+
+          cd dist/package
+          zip -r "../character-manifesto-v${VERSION}.zip" .
+          cd ../..
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "v${VERSION}" \
+            "dist/module.json" \
+            "dist/character-manifesto-v${VERSION}.zip" \
+            --title "Character Manifesto v${VERSION}" \
+            --notes "Foundry VTT module release v${VERSION}"
