@@ -233,11 +233,12 @@
 
 .cm-choice-grid {
   display: grid;
-  gap: 4px 7px;
+  align-items: start;
+  gap: 5px 10px;
 }
 
 .cm-choice-grid-wide {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
 }
 
 .cm-choice-grid-compact {
@@ -249,41 +250,81 @@
 }
 
 .cm-choice {
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr);
-  align-items: center;
-  gap: 4px;
+  position: relative;
+  display: block;
+  min-width: 0;
   min-height: 20px;
+  padding: 1px 0;
   cursor: pointer;
   color: var(--cm-blue-dark);
   font-size: .68rem;
   font-weight: 800;
   font-style: italic;
   text-transform: uppercase;
-  line-height: 1.05;
+  line-height: 1.14;
 }
 
-.cm-choice input {
-  appearance: none;
+/* Hide the Foundry-controlled checkbox completely and draw our own box.
+   This prevents system/theme checkbox styling from shifting or distorting it. */
+.cm-profile .cm-choice > input[type="checkbox"] {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  pointer-events: none !important;
+}
+
+.cm-choice > span {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}
+
+.cm-choice > span::before {
+  content: "";
+  position: absolute;
+  top: .04em;
+  left: 0;
   width: 13px;
   height: 13px;
-  margin: 0;
   border: 1.5px solid var(--cm-blue);
   border-radius: 1px;
-  background: white;
-  cursor: pointer;
+  background: #fff;
+  box-shadow: none;
 }
 
-.cm-choice input:checked {
+.cm-choice > input[type="checkbox"]:checked + span::before {
   background:
-    linear-gradient(135deg, transparent 40%, white 40% 52%, transparent 52%),
+    linear-gradient(135deg, transparent 37%, #fff 37% 51%, transparent 51%),
     var(--cm-blue);
   box-shadow: 0 0 0 1px rgba(24,74,139,.15);
+}
+
+.cm-choice > input[type="checkbox"]:focus-visible + span::before {
+  outline: 2px solid rgba(24,74,139,.42);
+  outline-offset: 2px;
 }
 
 .cm-choice:has(input:checked) span {
   color: #082e5d;
   text-shadow: 0 0 8px rgba(24,74,139,.15);
+}
+
+.cm-choice:has(input:disabled) {
+  cursor: default;
+}
+
+.cm-relationship-card .cm-choice-grid-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .cm-subheading {

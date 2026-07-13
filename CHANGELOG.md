@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Rebuilt all selectable checkboxes as module-owned visual controls so Foundry and D&D 5e theme styles can no longer distort them.
+- Aligned checkbox squares consistently with the first line of each label.
+- Improved spacing and wrapping for long options.
+- Changed cramped relationship option groups to two columns inside relationship cards.
+
 ## 0.2.0
 
 - Replaced the embedded character-sheet panel with a standalone, resizable Character Profile application.

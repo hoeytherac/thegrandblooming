@@ -51,7 +51,7 @@ You may also pass a Character Actor or Actor UUID.
 
 ## Updating the GitHub Release
 
-Run the repository's **Build Foundry Release** workflow and enter a version such as `0.2.0`. The workflow publishes:
+Run the repository's **Build Foundry Release** workflow and enter a version such as `0.2.1`. The workflow publishes:
 
 - `module.json`
-- `character-profile-v0.2.0.zip`
+- `character-profile-v0.2.1.zip`
