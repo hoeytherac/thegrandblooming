@@ -1,11 +1,8 @@
 # Changelog
 
-## 0.2.0
+## 0.2.4
 
-- Replaced the embedded character-sheet panel with a standalone, resizable Character Profile application.
-- Added the full character-development workbook layout.
-- Added identity, personality, archetype, relationship, values, moral boundary, fear, history, behavior, motivation, and visual-language sections.
-- Added fixed character meters and optional custom meters.
-- Added migration from the earlier Character Manifesto answers and tracks.
-- Added a character-sheet header launcher and third-party-sheet fallback launcher.
-- Updated the release workflow to `actions/checkout@v5`.
+- Restored the module using stable, unversioned asset paths.
+- Ensured `scripts/profile.mjs` and `styles/profile.css` are included in the release package.
+- Added release validation so GitHub Actions fails before publishing if a manifest-referenced file is missing.
+- Retained the custom profile toggles and alignment work from 0.2.3.

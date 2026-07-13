@@ -227,8 +227,8 @@ class CharacterProfileApplication extends ApplicationV2 {
       if (eventName !== "change") input.addEventListener("change", event => this.#onFieldInput(event));
     });
 
-    root.querySelectorAll("input[type='checkbox'][data-array]").forEach(input => {
-      input.addEventListener("change", event => this.#onArrayToggle(event));
+    root.querySelectorAll("[data-action='toggle-choice'][data-array]").forEach(button => {
+      button.addEventListener("click", event => this.#onArrayToggle(event));
     });
 
     root.querySelectorAll("[data-action='set-meter']").forEach(button => {
@@ -290,15 +290,24 @@ class CharacterProfileApplication extends ApplicationV2 {
   }
 
   #onArrayToggle(event) {
-    const input = event.currentTarget;
-    const path = input.dataset.array;
-    const value = input.value;
+    event.preventDefault();
+    const button = event.currentTarget;
+    const path = button.dataset.array;
+    const value = button.dataset.value;
+    if (!path || value == null) return;
+
     let current = foundry.utils.getProperty(this.profile, path);
     if (!Array.isArray(current)) current = [];
     current = [...current];
-    if (input.checked && !current.includes(value)) current.push(value);
-    if (!input.checked) current = current.filter(entry => entry !== value);
+
+    const selected = current.includes(value);
+    current = selected
+      ? current.filter(entry => entry !== value)
+      : [...current, value];
+
     foundry.utils.setProperty(this.profile, path, current);
+    button.classList.toggle("selected", !selected);
+    button.setAttribute("aria-pressed", String(!selected));
     this.#scheduleSave();
   }
 
@@ -789,11 +798,20 @@ function renderChoices(path, options, selected, disabled, className) {
   const chosen = new Set(selected ?? []);
   return `
     <div class="${className}">
-      ${options.map(([value, label]) => `
-        <label class="cm-choice ${chosen.has(value) ? "selected" : ""}">
-          <input type="checkbox" data-array="${escapeAttr(path)}" value="${escapeAttr(value)}" ${chosen.has(value) ? "checked" : ""} ${disabled}>
-          <span>${escapeHTML(label)}</span>
-        </label>`).join("")}
+      ${options.map(([value, label]) => {
+        const isSelected = chosen.has(value);
+        return `
+          <button type="button"
+                  class="cm-choice ${isSelected ? "selected" : ""}"
+                  data-action="toggle-choice"
+                  data-array="${escapeAttr(path)}"
+                  data-value="${escapeAttr(value)}"
+                  aria-pressed="${isSelected}"
+                  ${disabled}>
+            <span class="cm-choice-box" aria-hidden="true"></span>
+            <span class="cm-choice-label">${escapeHTML(label)}</span>
+          </button>`;
+      }).join("")}
     </div>`;
 }
 

@@ -1,0 +1,12 @@
+UPLOAD THE CONTENTS OF THIS FOLDER TO THE REPOSITORY ROOT.
+
+Replace the existing root files and folders. Do not upload this outer folder as a patch subfolder.
+
+Before running the workflow, the GitHub Code tab must show:
+module.json
+scripts/profile.mjs
+styles/profile.css
+lang/en.json
+.github/workflows/build-release.yml
+
+Run the workflow with version: 0.2.4
