@@ -194,6 +194,8 @@ class CharacterProfileApplication extends ApplicationV2 {
     this.actor = actor;
     this.profile = getProfileData(actor);
     this.saveTimer = null;
+    this.saveRevision = 0;
+    this.saveQueue = Promise.resolve();
   }
 
   async _renderHTML() {
@@ -212,6 +214,7 @@ class CharacterProfileApplication extends ApplicationV2 {
 
   async _onClose(options) {
     clearTimeout(this.saveTimer);
+    await this.saveQueue.catch(() => undefined);
     openApps.delete(this.actor.id);
     await super._onClose(options);
   }
@@ -227,8 +230,8 @@ class CharacterProfileApplication extends ApplicationV2 {
       if (eventName !== "change") input.addEventListener("change", event => this.#onFieldInput(event));
     });
 
-    root.querySelectorAll("[data-action='toggle-choice'][data-array]").forEach(button => {
-      button.addEventListener("click", event => this.#onArrayToggle(event));
+    root.querySelectorAll("input.cm-choice-input[type='checkbox'][data-array]").forEach(checkbox => {
+      checkbox.addEventListener("change", event => this.#onArrayCheckbox(event));
     });
 
     root.querySelectorAll("[data-action='set-meter']").forEach(button => {
@@ -289,26 +292,24 @@ class CharacterProfileApplication extends ApplicationV2 {
     this.#scheduleSave();
   }
 
-  #onArrayToggle(event) {
-    event.preventDefault();
-    const button = event.currentTarget;
-    const path = button.dataset.array;
-    const value = button.dataset.value;
+  #onArrayCheckbox(event) {
+    const checkbox = event.currentTarget;
+    const path = checkbox.dataset.array;
+    const value = checkbox.value;
     if (!path || value == null) return;
 
-    let current = foundry.utils.getProperty(this.profile, path);
-    if (!Array.isArray(current)) current = [];
-    current = [...current];
+    const current = foundry.utils.getProperty(this.profile, path);
+    const next = new Set(Array.isArray(current) ? current.map(String) : []);
 
-    const selected = current.includes(value);
-    current = selected
-      ? current.filter(entry => entry !== value)
-      : [...current, value];
+    if (checkbox.checked) next.add(String(value));
+    else next.delete(String(value));
 
-    foundry.utils.setProperty(this.profile, path, current);
-    button.classList.toggle("selected", !selected);
-    button.setAttribute("aria-pressed", String(!selected));
-    this.#scheduleSave();
+    foundry.utils.setProperty(this.profile, path, [...next]);
+
+    // Checkbox changes are batched briefly, then saved as one complete profile
+    // snapshot. This preserves every checked option instead of treating the
+    // group like a radio selection.
+    this.#scheduleSave(220);
   }
 
   #setMeter(event) {
@@ -340,29 +341,42 @@ class CharacterProfileApplication extends ApplicationV2 {
 
   #scheduleSave(delay = 320) {
     clearTimeout(this.saveTimer);
+    const revision = ++this.saveRevision;
     setSaveState(this.element, "saving");
-    this.saveTimer = setTimeout(async () => {
-      try {
-        this.profile = await setProfileData(this.actor, this.profile);
-        setSaveState(this.element, "saved");
-      } catch (error) {
-        console.error(`${MODULE_ID} | Failed to save character profile`, error);
-        setSaveState(this.element, "error");
-        ui.notifications.error("Character Profile could not be saved.");
-      }
+    this.saveTimer = setTimeout(() => {
+      this.#enqueueSave(revision, false);
     }, delay);
+  }
+
+  #enqueueSave(revision, renderAfterSave) {
+    const snapshot = foundry.utils.deepClone(this.profile);
+
+    this.saveQueue = this.saveQueue
+      .catch(() => undefined)
+      .then(async () => {
+        const normalized = await setProfileData(this.actor, snapshot);
+
+        // A slower, older save must never replace newer local selections.
+        if (revision === this.saveRevision) {
+          this.profile = normalized;
+          setSaveState(this.element, "saved");
+          if (renderAfterSave) await this.render(false);
+        }
+      })
+      .catch(error => {
+        console.error(`${MODULE_ID} | Failed to save character profile`, error);
+        if (revision === this.saveRevision) setSaveState(this.element, "error");
+        ui.notifications.error("Character Profile could not be saved.");
+      });
+
+    return this.saveQueue;
   }
 
   async #saveNowAndRender() {
     clearTimeout(this.saveTimer);
+    const revision = ++this.saveRevision;
     setSaveState(this.element, "saving");
-    try {
-      this.profile = await setProfileData(this.actor, this.profile);
-      await this.render(false);
-    } catch (error) {
-      console.error(`${MODULE_ID} | Failed to save character profile`, error);
-      ui.notifications.error("Character Profile could not be saved.");
-    }
+    await this.#enqueueSave(revision, true);
   }
 }
 
@@ -795,22 +809,22 @@ function renderMeterRow(path, label, value, max, editable) {
 }
 
 function renderChoices(path, options, selected, disabled, className) {
-  const chosen = new Set(selected ?? []);
+  const chosen = new Set((selected ?? []).map(String));
   return `
-    <div class="${className}">
+    <div class="${className}" role="group">
       ${options.map(([value, label]) => {
-        const isSelected = chosen.has(value);
+        const isSelected = chosen.has(String(value));
         return `
-          <button type="button"
-                  class="cm-choice ${isSelected ? "selected" : ""}"
-                  data-action="toggle-choice"
-                  data-array="${escapeAttr(path)}"
-                  data-value="${escapeAttr(value)}"
-                  aria-pressed="${isSelected}"
-                  ${disabled}>
+          <label class="cm-check-option ${isSelected ? "selected" : ""}">
+            <input type="checkbox"
+                   class="cm-choice-input"
+                   data-array="${escapeAttr(path)}"
+                   value="${escapeAttr(value)}"
+                   ${isSelected ? "checked" : ""}
+                   ${disabled}>
             <span class="cm-choice-box" aria-hidden="true"></span>
             <span class="cm-choice-label">${escapeHTML(label)}</span>
-          </button>`;
+          </label>`;
       }).join("")}
     </div>`;
 }

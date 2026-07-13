@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.6
+
+- Restored real checkbox inputs for every “all that apply” section.
+- Replaced the pill-button interface with larger 18-pixel checkbox squares.
+- Preserved independent multi-selection through native checkbox state.
+- Prevented Foundry and D&D 5e theme rules from visually distorting the checkboxes.
+- Changed relationship cards to two columns so labels no longer bulge outside their cards.
+- Increased spacing and minimum widths for compact choice groups.
+
 ## 0.2.5
 
 - Fixed multi-select fields so every applicable answer can remain selected.

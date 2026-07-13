@@ -238,97 +238,115 @@
 }
 
 .cm-choice-grid-wide {
-  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
 }
 
 .cm-choice-grid-compact {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(118px, 1fr));
 }
 
 .cm-choice-grid-bonds {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(112px, 1fr));
 }
 
-.cm-profile button.cm-choice {
-  all: unset !important;
-  box-sizing: border-box !important;
-  display: grid !important;
-  grid-template-columns: 14px minmax(0, 1fr) !important;
-  align-items: start !important;
-  column-gap: 6px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 18px !important;
-  margin: 0 !important;
-  padding: 1px 0 !important;
+.cm-check-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  min-width: 0;
+  min-height: 22px;
+  margin: 0;
+  padding: 2px 3px;
+  border-radius: 2px;
+  color: var(--cm-blue-dark);
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .72rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.cm-check-option:hover {
+  background: rgba(24, 74, 139, .06);
+}
+
+/* The real checkbox remains in the document for native multi-select behavior,
+   but Foundry and D&D 5e cannot restyle it because it is visually clipped. */
+.cm-profile input.cm-choice-input[type="checkbox"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 1px !important;
+  min-height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
   border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
-  color: var(--cm-blue-dark) !important;
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-size: .68rem !important;
-  font-weight: 800 !important;
-  font-style: italic !important;
-  line-height: 1.14 !important;
-  text-transform: uppercase !important;
-  text-align: left !important;
-}
-
-.cm-profile button.cm-choice:hover:not(:disabled),
-.cm-profile button.cm-choice:focus-visible {
-  color: #082e5d !important;
-  background: rgba(24, 74, 139, .045) !important;
-}
-
-.cm-profile button.cm-choice:focus-visible {
-  outline: 2px solid rgba(24, 74, 139, .38) !important;
-  outline-offset: 1px !important;
-}
-
-.cm-profile button.cm-choice:disabled {
-  cursor: default !important;
-  opacity: .78 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  appearance: none !important;
+  pointer-events: none !important;
 }
 
 .cm-choice-box {
   position: relative;
   display: block;
-  width: 14px;
-  height: 14px;
-  margin-top: 0;
-  border: 1.5px solid var(--cm-blue);
-  border-radius: 1px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 2px solid var(--cm-blue);
+  border-radius: 2px;
   background: #fff;
-  box-shadow: none;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.8) inset;
 }
 
-.cm-choice.selected .cm-choice-box {
+.cm-choice-input:checked + .cm-choice-box {
   background: var(--cm-blue);
 }
 
-.cm-choice.selected .cm-choice-box::after {
+.cm-choice-input:checked + .cm-choice-box::after {
   content: "";
   position: absolute;
-  left: 3px;
+  left: 4px;
   top: 0;
-  width: 5px;
-  height: 9px;
+  width: 6px;
+  height: 11px;
   border: solid #fff;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
 
+.cm-choice-input:focus-visible + .cm-choice-box {
+  outline: 3px solid rgba(24, 74, 139, .28);
+  outline-offset: 2px;
+}
+
+.cm-choice-input:disabled + .cm-choice-box,
+.cm-choice-input:disabled ~ .cm-choice-label {
+  opacity: .72;
+}
+
+.cm-check-option:has(.cm-choice-input:disabled) {
+  cursor: default;
+}
+
 .cm-choice-label {
   display: block;
   min-width: 0;
-  padding-top: 1px;
+  padding-top: 2px;
   overflow-wrap: anywhere;
 }
 
-.cm-choice.selected .cm-choice-label {
+.cm-choice-input:checked ~ .cm-choice-label {
   color: #082e5d;
-  text-shadow: 0 0 8px rgba(24,74,139,.15);
+  font-weight: 900;
 }
 
 .cm-relationship-card .cm-choice-grid-compact {
@@ -345,13 +363,13 @@
 
 .cm-relationship-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(2, minmax(270px, 1fr));
+  gap: 9px;
 }
 
 .cm-relationship-card {
   min-width: 0;
-  padding: 7px;
+  padding: 9px;
   border: 1px solid rgba(24,74,139,.34);
   background: rgba(237,242,248,.74);
 }
