@@ -6,7 +6,7 @@ on:
       version:
         description: "Version number without the v"
         required: true
-        default: "0.1.2"
+        default: "0.3.0"
 
 permissions:
   contents: write
@@ -28,6 +28,7 @@ jobs:
           cp module.json dist/package/
           cp -r scripts dist/package/
           cp -r styles dist/package/
+          cp -r assets dist/package/
           cp -r lang dist/package/
           cp README.md dist/package/ || true
           cp CHANGELOG.md dist/package/ || true
@@ -74,5 +75,5 @@ jobs:
           gh release create "v${VERSION}" \
             "dist/module.json" \
             "dist/character-manifesto-v${VERSION}.zip" \
-            --title "Character Manifesto v${VERSION}" \
-            --notes "Foundry VTT module release v${VERSION}"
+            --title "The Grand Blooming Character Profile v${VERSION}" \
+            --notes "Blue Butterfly Cycle character-profile release v${VERSION}"

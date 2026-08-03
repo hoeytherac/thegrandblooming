@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Restyled the character chronicle to match the Living Campaign Journal's Grand Blooming theme.
+- Added the blue floral and butterfly banner, midnight-blue panels, luminous blue accents, and gold headings.
+- Removed the upper-left fallback launcher that could cover the actor sheet's Edit button.
+- Kept one profile launcher in the character sheet's right-side window controls.
+- Added the theme asset to the release package.
+
 ## 0.2.6
 
 - Restored real checkbox inputs for every “all that apply” section.

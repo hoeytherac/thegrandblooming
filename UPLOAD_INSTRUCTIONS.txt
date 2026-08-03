@@ -1,9 +1,6 @@
-CHARACTER PROFILE v0.2.6
+THE GRAND BLOOMING CHARACTER PROFILE v0.3.0
 
-1. Extract this archive.
-2. Upload the CONTENTS into the root of hoeytherac/thegrandblooming.
-3. Replace the existing module.json, scripts/profile.mjs, styles/profile.css, lang/en.json, README.md, CHANGELOG.md, and workflow file.
-4. Run Build Foundry Release with version 0.2.6.
-5. Update or reinstall the module in Foundry and restart the server.
+The repository is release-ready. Run the Build Foundry Release workflow with version 0.3.0.
 
-Do not upload these files into a patch or version subfolder.
+Foundry installation manifest:
+https://github.com/hoeytherac/thegrandblooming/releases/latest/download/module.json

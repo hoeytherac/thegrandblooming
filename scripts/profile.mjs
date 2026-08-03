@@ -418,50 +418,40 @@ function mountLauncher(app, renderedElement) {
   if (!isSupportedActor(actor)) return;
 
   const root = normalizeElement(renderedElement);
-  cleanupLegacyUI(root);
+  const appElement = normalizeElement(app.element);
+  const application = root?.closest(".application, .window-app")
+    ?? appElement?.closest(".application, .window-app")
+    ?? appElement
+    ?? root;
+  cleanupLegacyUI(application);
 
   const header = app.window?.header
-    ?? root?.closest(".application")?.querySelector(".window-header")
-    ?? root?.closest(".window-app")?.querySelector(".window-header")
-    ?? normalizeElement(app.element)?.querySelector?.(".window-header");
+    ?? application?.querySelector?.(".window-header");
 
-  if (header && !header.querySelector("[data-cm-open-profile]")) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "header-control cm-profile-header-button";
-    button.dataset.cmOpenProfile = "true";
-    button.dataset.tooltip = "Open Character Profile";
-    button.setAttribute("aria-label", "Open Character Profile");
-    button.innerHTML = '<i class="fa-solid fa-address-card" aria-hidden="true"></i>';
-    const close = header.querySelector("button[data-action='close'], .close");
-    header.insertBefore(button, close ?? null);
-    button.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      openProfile(actor);
-    });
-    return;
-  }
+  // Foundry can emit both sheet render hooks while the V2 frame is still
+  // settling. Only mount in the real window header; a content-level fallback
+  // would linger at the upper-left and cover the actor sheet's Edit control.
+  if (!header || header.querySelector("[data-cm-open-profile]")) return;
 
-  if (root && !root.querySelector("[data-cm-open-profile-fallback]")) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "cm-profile-fallback-button";
-    button.dataset.cmOpenProfileFallback = "true";
-    button.dataset.tooltip = "Open Character Profile";
-    button.setAttribute("aria-label", "Open Character Profile");
-    button.innerHTML = '<i class="fa-solid fa-address-card"></i>';
-    root.append(button);
-    button.addEventListener("click", event => {
-      event.preventDefault();
-      openProfile(actor);
-    });
-  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "header-control cm-profile-header-button";
+  button.dataset.cmOpenProfile = "true";
+  button.dataset.tooltip = "Open Character Profile";
+  button.setAttribute("aria-label", "Open Character Profile");
+  button.innerHTML = '<i class="fa-solid fa-address-card" aria-hidden="true"></i>';
+  const close = header.querySelector("button[data-action='close'], .close");
+  header.insertBefore(button, close ?? null);
+  button.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    openProfile(actor);
+  });
 }
 
 function cleanupLegacyUI(root) {
   if (!root) return;
-  root.querySelectorAll("[data-tab='character-manifesto'], .cm-manifesto-panel, .cm-sheet-drawer").forEach(node => node.remove());
+  root.querySelectorAll("[data-tab='character-manifesto'], .cm-manifesto-panel, .cm-sheet-drawer, [data-cm-open-profile-fallback], .cm-profile-fallback-button").forEach(node => node.remove());
 }
 
 function isSupportedActor(actor) {
@@ -566,9 +556,10 @@ function renderProfile(actor, data, editable) {
   return `
     <form class="cm-profile" autocomplete="off">
       <div class="cm-profile-toolbar">
-        <div>
-          <span class="cm-eyebrow">D&amp;D Character Profile</span>
+        <div class="cm-profile-heading">
+          <span class="cm-eyebrow">The Blue Butterfly Cycle &middot; Character Chronicle</span>
           <h1>${escapeHTML(actor.name)}</h1>
+          <p>A living record of identity, promises, and becoming.</p>
         </div>
         <span class="cm-save-state saved" data-save-state><i class="fa-solid fa-check"></i> Saved</span>
       </div>

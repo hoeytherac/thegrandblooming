@@ -1,6 +1,9 @@
-Upload these files into the ROOT of hoeytherac/thegrandblooming.
-Replace the existing root module.json.
-Place profile-v0.2.3.mjs inside scripts/.
-Place profile-v0.2.3.css inside styles/.
-Replace .github/workflows/build-release.yml.
-Then run the Build Foundry Release workflow with version 0.2.3.
+Release files belong at the repository root.
+
+Required paths:
+- module.json
+- scripts/profile.mjs
+- styles/profile.css
+- assets/grand-blooming-banner.webp
+- lang/en.json
+- .github/workflows/build-release.yml
