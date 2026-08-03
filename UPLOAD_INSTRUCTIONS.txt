@@ -1,6 +1,6 @@
-THE GRAND BLOOMING CHARACTER PROFILE v0.3.0
+THE GRAND BLOOMING CHARACTER PROFILE v0.3.1
 
-The repository is release-ready. Run the Build Foundry Release workflow with version 0.3.0.
+The repository is release-ready. Run the Build Foundry Release workflow with version 0.3.1.
 
 Foundry installation manifest:
 https://github.com/hoeytherac/thegrandblooming/releases/latest/download/module.json

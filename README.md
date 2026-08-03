@@ -10,7 +10,7 @@ Use this manifest URL in Foundry's **Install Module** dialog:
 
 ## Profile button
 
-The profile launcher appears once in the character sheet's right-side window controls. Version 0.3.0 removes the old upper-left fallback button so it cannot cover the sheet's Edit control.
+The profile launcher appears once in the character sheet's right-side window controls. The old upper-left fallback button has been removed so it cannot cover the sheet's Edit control.
 
 ## Profile behavior
 
@@ -21,8 +21,8 @@ Profile information is stored on its Actor and remains editable by the Actor's o
 The release requires:
 
 - `module.json`
-- `scripts/profile.mjs`
-- `styles/profile.css`
+- `scripts/profile-0.3.1.mjs`
+- `styles/profile-0.3.1.css`
 - `assets/grand-blooming-banner.webp`
 - `lang/en.json`
 - `.github/workflows/build-release.yml`

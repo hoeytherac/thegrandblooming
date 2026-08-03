@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Versioned the profile script and stylesheet filenames so Foundry cannot reuse the cached pre-redesign assets.
+- Preserved the v0.3.0 Grand Blooming visual redesign and single right-side profile launcher.
+
 ## 0.3.0
 
 - Restyled the character chronicle to match the Living Campaign Journal's Grand Blooming theme.
